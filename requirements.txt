@@ -1,0 +1,17 @@
+﻿numpy
+scipy
+opencv-python
+Pillow
+scikit-learn
+mrmr-selection
+torch
+torchvision
+timm
+segmentation-models-pytorch
+pycocotools
+pandas
+matplotlib
+seaborn
+tqdm
+jupyter
+ipykernel
