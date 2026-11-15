@@ -1,0 +1,11 @@
+Setting,Resolution,Filter,Contrast,Normalisation,Feature_Count,VAL_1NN_Acc_%,Time_per_Img_ms
+01_baseline_128_none,128x128,none,none,none,96,11.41,31.124
+02_filter_mean,128x128,mean,none,none,96,11.14,22.146
+03_filter_gaussian,128x128,gaussian,none,none,96,11.14,15.13
+04_filter_median,128x128,median,none,none,96,11.28,25.716
+05_contrast_stretch,128x128,none,stretch,none,96,12.36,14.966
+06_contrast_hist_eq,128x128,none,hist_eq,none,96,9.38,11.107
+07_norm_minmax,128x128,none,none,minmax,96,11.28,12.82
+08_norm_zscore,128x128,none,none,zscore,96,10.6,12.727
+09_resize_96x96,96x96,none,none,none,96,11.55,6.86
+10_resize_64x64,64x64,none,none,none,96,11.41,7.548

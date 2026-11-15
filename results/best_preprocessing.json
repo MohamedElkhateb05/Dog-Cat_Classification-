@@ -1,0 +1,11 @@
+{
+  "best_setting": "05_contrast_stretch",
+  "size": [
+    128,
+    128
+  ],
+  "filter_type": "none",
+  "contrast_mode": "stretch",
+  "norm_mode": "none",
+  "val_1nn_acc": 12.36
+}
