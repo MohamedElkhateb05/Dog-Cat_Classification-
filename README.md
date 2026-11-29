@@ -3,6 +3,22 @@
 **Oxford-IIIT Pet 37-breed classification & segmentation**  
 Ain Shams University — Faculty of Engineering — Mechatronics Dept. — Fall 2026
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c?logo=pytorch&logoColor=white)
+![timm](https://img.shields.io/badge/timm-0.9+-orange?logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3+-f7931e?logo=scikit-learn&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-5c3ee8?logo=opencv&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+**Milestone 1 Skills:**  
+`Preprocessing` · `Handcrafted Features (Colour, LBP, GLCM, HOG)` · `Frozen ViT/Swin Backbone` · `Bag-of-Visual-Words (SIFT + k-means)` · `mRMR Feature Selection` · `From-Scratch 1-NN/K-NN` · `Grid Search + Cross-Validation`
+
+**Milestone 2 Skills:**  
+`Fine-tuning (ResNet, EfficientNet, Swin, ViT, ConvNeXt)` · `Semantic Segmentation (U-Net, DeepLabV3, SegFormer)` · `Instance Segmentation (Mask R-CNN)` · `Hyperparameter Tuning (Random Search)` · `COCO Evaluation (pycocotools)`
+
+**Reproducibility:**  
+`Fixed Splits (seed=42)` · `No Data Leakage (TRAIN-only fitting)` · `Cached Features (.npy)` · `Feature Dictionaries (JSON)` · `Cost Logging (time, memory, hardware)`
+
 ---
 
 ## 📋 Project Overview
