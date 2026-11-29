@@ -10,3 +10,9 @@ data/raw/*
 *.pt
 .DS_Store
 Thumbs.db
+
+# Task 2/4: keep the cached feature matrices (the project requires features/ in the repo)
+!features/**/*.npy
+# SIFT cache is ~1 GB on the full dataset - rebuilt by scripts/run_task4.py
+features/bovw/sift_cache_*.npz
+.pytest_cache/

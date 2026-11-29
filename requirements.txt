@@ -15,3 +15,5 @@ seaborn
 tqdm
 jupyter
 ipykernel
+pytest
+scikit-image
