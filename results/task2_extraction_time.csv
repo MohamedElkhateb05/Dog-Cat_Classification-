@@ -1,0 +1,7 @@
+family,n_features,ms_per_image_mean,ms_per_image_std
+colour,90,4.741,3.413
+lbp,170,5.055,3.402
+glcm,60,2.046,1.617
+hog,1764,1.435,1.022
+hogpool,144,1.443,1.041
+all,2228,14.721,10.188
