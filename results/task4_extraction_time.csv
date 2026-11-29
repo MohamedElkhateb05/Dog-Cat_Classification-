@@ -1,0 +1,4 @@
+step,ms_per_image_mean,ms_per_image_std
+sift_detect_describe,21.620,11.160
+histogram_k100,0.426,
+total,22.046,
