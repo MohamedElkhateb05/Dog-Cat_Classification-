@@ -266,7 +266,7 @@ python scripts/run_task4.py          # BoVW features (SIFT + k-means)
 
 | Member | Role / Tasks |
 |--------|--------------|
-| Mohamed Elkhateb | Repo setup, shared splits, preprocessing, backbone, BoVW |
+| Member 1| Repo setup, shared splits, preprocessing, backbone, BoVW |
 | Member 2 | Handcrafted descriptors (colour, LBP, GLCM, HOG) |
 | Member 3 | mRMR selection, 1-NN/K-NN implementation, grid search |
 | Member 4 | M2: Classifier fine-tuning, HP tuning |
