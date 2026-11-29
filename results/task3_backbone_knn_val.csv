@@ -1,0 +1,11 @@
+Feature_Set,Metric,K,VAL_Acc_%,VAL_Macro_F1_%,Pred_Time_ms_per_img
+Backbone (swin_tiny_patch4_window7_224),euclidean,1,91.58,91.58,6.8213
+Backbone (swin_tiny_patch4_window7_224),euclidean,3,92.12,92.1,6.6492
+Backbone (swin_tiny_patch4_window7_224),euclidean,5,92.26,92.26,6.445
+Backbone (swin_tiny_patch4_window7_224),euclidean,9,91.58,91.54,6.3157
+Backbone (swin_tiny_patch4_window7_224),euclidean,15,90.22,90.17,6.8533
+Backbone (swin_tiny_patch4_window7_224),cosine,1,91.3,91.32,0.4516
+Backbone (swin_tiny_patch4_window7_224),cosine,3,93.61,93.62,0.5302
+Backbone (swin_tiny_patch4_window7_224),cosine,5,93.89,93.89,0.566
+Backbone (swin_tiny_patch4_window7_224),cosine,9,92.39,92.33,0.5208
+Backbone (swin_tiny_patch4_window7_224),cosine,15,91.71,91.68,0.4521
