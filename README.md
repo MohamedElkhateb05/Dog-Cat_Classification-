@@ -69,7 +69,8 @@ Dog-Cat_Classification-/
 ├── notebooks/
 │   ├── 01_preprocessing.ipynb     # Task 1
 │   ├── 03_transformer_backbone.ipynb  # Task 3
-│   └── 07_nearest_neighbors.ipynb # Task 7/8
+│   ├── 07_nearest_neighbors.ipynb # Task 7/8
+│   └── demo_table_1_3.ipynb       # demo: reproduces Table 1.3 in ~11 s
 ├── report/
 │   ├── Milestone1_Report.pdf      # full Milestone 1 report (+ .docx source)
 │   └── Tasks_5_and_6_Report.pdf
@@ -78,6 +79,8 @@ Dog-Cat_Classification-/
 ├── scripts/
 │   ├── run_task2.py   run_task4.py   run_task5.py   run_task6.py
 │   ├── make_table_1_5.py          # builds Table 1.5 (cost)
+│   ├── make_fig_1_1b.py           # Figure 1.1b (normalisation / resizing examples)
+│   ├── make_m1_figures.py         # Swin-Tiny diagram + TEST summary figure
 │   └── generate_task5_6_report.py
 ├── src/
 │   ├── shared.py                  # dataset download, fixed splits, constants
@@ -108,6 +111,9 @@ python -c "from src.shared import load_splits; print(load_splits()['counts'])"
 
 python -m pytest tests -v            # unit tests
 ```
+
+### ▶️ Demo (under a minute)
+Open **`notebooks/demo_table_1_3.ipynb`** and run all cells: it recomputes Table 1.3 (72 VAL settings, chosen K and distance, TEST accuracy) from the cached features with `src/knn.py` in about 11 s and checks every value against `results/` (all differences are 0).
 
 ### Reproduce Milestone 1 (in order)
 
@@ -189,7 +195,7 @@ Tables 1.2–1.5, confusion matrices, VAL-vs-K and mRMR curves, and the cost tab
 | **1.5** | Cost | `results/table_1_5_cost.csv` (built by `scripts/make_table_1_5.py`), `results/task8_cost_table.csv` |
 | | BoVW vocabulary choice / extraction times | `results/task4_vocab_selection.csv`, `results/task2_extraction_time.csv`, `results/task4_extraction_time.csv`, `results/backbone_metadata.json` |
 
-**Figures:** preprocessing examples and VAL accuracy (`results/fig_1_1_*`, `fig_1_2_*`), colour/LBP/GLCM by breed and HOG/LBP maps (`results/figures/task2_*`), SIFT keypoints and vocabulary size (`results/figures/task4_*`), backbone PCA (`results/fig_task3_backbone_pca.png`), Swin-Tiny block diagram and TEST summary (`results/figures/fig_m1_*`), VAL accuracy vs K (`results/task7_val_accuracy_vs_k.png`), confusion matrices (`results/task7_confusion_matrices_knn.png`), mRMR VAL accuracy vs k (`results/task8_mrmr_val_accuracy_vs_k.png`).
+**Figures:** preprocessing examples (`results/fig_1_1_*` filters/contrast, `results/fig_1_1b_*` normalisation/resizing) and VAL accuracy (`fig_1_2_*`), colour/LBP/GLCM by breed and HOG/LBP maps (`results/figures/task2_*`), SIFT keypoints and vocabulary size (`results/figures/task4_*`), backbone PCA (`results/fig_task3_backbone_pca.png`), Swin-Tiny block diagram and TEST summary (`results/figures/fig_m1_*`), VAL accuracy vs K (`results/task7_val_accuracy_vs_k.png`), confusion matrices (`results/task7_confusion_matrices_knn.png`), mRMR VAL accuracy vs k (`results/task8_mrmr_val_accuracy_vs_k.png`).
 
 ---
 
@@ -224,7 +230,7 @@ Tables 1.2–1.5, confusion matrices, VAL-vs-K and mRMR curves, and the cost tab
 - [ ] Tag `m2-final`
 - [x] Milestone 1 report (PDF in `report/`)
 - [ ] Milestone 2 report
-- [ ] Demonstration notebook that reproduces one table in a few minutes
+- [x] Demonstration notebook that reproduces one table in a few minutes (`notebooks/demo_table_1_3.ipynb`)
 - [ ] Oral assessment: every member can explain and modify any part of the code
 
 ---
