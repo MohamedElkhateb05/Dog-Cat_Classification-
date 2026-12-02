@@ -239,11 +239,11 @@ Tables 1.2–1.5, confusion matrices, VAL-vs-K and mRMR curves, and the cost tab
 
 | Member | Student code | Milestone 1 tasks |
 |---|---|---|
-| Mohammed Ashraf | | Task 1 (preprocessing), Task 3 (transformer backbone), repo setup and shared splits |
-| Mohammed Hisham | | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
-| Mariam Nabil | | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
-| Yousef Ahmed | | Task 5 (feature matrix and dictionary), Task 6 (mRMR) |
-| Yousef Soliman | | Task 7 (1-NN / K-NN), Task 8 (results and cost) |
+| Mohammed Ashraf | 23P0402 | Task 1 (preprocessing), Task 3 (transformer backbone), repo setup and shared splits |
+| Mohammed Hisham | 23P0429 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
+| Mariam Nabil | 23P0372 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
+| Yousef Ahmed | 24P0183 | Task 5 (feature matrix and dictionary), Task 6 (mRMR) |
+| Yousef Soliman | 23P0421 | Task 7 (1-NN / K-NN), Task 8 (results and cost) |
 
 ---
 
