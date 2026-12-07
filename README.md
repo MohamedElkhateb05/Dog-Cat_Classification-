@@ -23,6 +23,36 @@ Two milestones of reproducible image-recognition pipelines on **Oxford-IIIT Pet*
 | **M1** | 3 feature methods, mRMR selection, from-scratch 1-NN / K-NN | ✅ complete (`m1-final`) |
 | **M2** | Fine-tuned classifiers, semantic and instance segmentation | ⏳ in progress |
 
+### How the pipeline runs
+
+```mermaid
+flowchart LR
+    subgraph Splits["1. Dataset & Locked Splits (seed 42)"]
+        A[Oxford-IIIT Pet<br/>7,349 images · 37 breeds] --> B[Stratified Split<br/>TRAIN 2,944 · VAL 736]
+        A --> C[Official Test Set<br/>TEST 3,669 · Held out]
+    end
+
+    subgraph M1Extract["2. Milestone 1 Feature Extraction"]
+        B --> D[Task 1 & 2: Scratch Preproc<br/>+ Colour, LBP, GLCM, HOG<br/>2,228 dims]
+        B --> E[Task 3: Frozen Swin-Tiny<br/>224×224 · num_classes=0<br/>768 dims]
+        B --> F[Task 4: SIFT + K-Means BoVW<br/>TRAIN-only vocab · k=100<br/>100 dims]
+    end
+
+    subgraph M1SelectEval["3. Selection & Scratch K-NN"]
+        D --> G[Task 5: ALL Matrix<br/>3,096 dims + JSON dict]
+        E --> G
+        F --> G
+        G --> H[Task 6: mRMR on TRAIN<br/>k=100 · 89.5% TEST]
+        E --> I[Task 7 & 8: Scratch K-NN<br/>K=5, cosine · 90.8% TEST]
+    end
+
+    subgraph M2Plan["4. Milestone 2 (Planned)"]
+        B --> J[Fine-Tune 3 Classifiers<br/>+ Random Search]
+        B --> K[Semantic Seg · 256×256<br/>& Mask R-CNN]
+    end
+    ```
+    
+
 ### Fixed splits (`data/splits/splits.json`, seed 42, stratified by breed)
 
 | Split | Source | Images |
