@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "train_count": 2944,
+  "val_count": 736,
+  "test_count": 3669,
+  "trainval_partition_disjoint": true,
+  "test_source": "official Oxford-IIIT Pet test split",
+  "splits_path": "data\\splits\\splits.json",
+  "splits_sha256": "5631cbe4103b53d09172f175d7ed114f6d14f92e1c53f3006535d1b030d13435"
+}

@@ -16,3 +16,9 @@ Thumbs.db
 # SIFT cache is ~1 GB on the full dataset - rebuilt by scripts/run_task4.py
 features/bovw/sift_cache_*.npz
 .pytest_cache/
+
+!results/**/*.npy
+!results/*.npy
+
+!features/
+!features/**
