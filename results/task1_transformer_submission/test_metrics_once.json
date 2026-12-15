@@ -1,0 +1,25 @@
+{
+  "split": "test",
+  "seed": 42,
+  "checkpoint": "/content/Dog-Cat_Classification/results/task1_transformer/best_transformer.pt",
+  "transformer": {
+    "accuracy": 0.9397656037067321,
+    "macro_f1": 0.9393078551038516,
+    "inference_ms_per_image": 302.6823251992368,
+    "parameters": 27932063,
+    "trainable_parameters": 15780821,
+    "training_time_seconds": 494.4753839569985,
+    "model_size_mb": 106.62264919281006
+  },
+  "knn_m1_swin_k5_cosine": {
+    "accuracy": 0.9076042518397384,
+    "macro_f1": 0.9061736726216056,
+    "inference_ms_per_image": 0.2273937404892046,
+    "parameters": 0,
+    "model_size_mb": 8.647705078125,
+    "training_time_seconds": 0.0,
+    "k": 5,
+    "distance": "cosine",
+    "source": "existing Milestone 1 TEST report; not reevaluated"
+  }
+}
