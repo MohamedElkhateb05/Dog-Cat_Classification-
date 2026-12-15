@@ -1,0 +1,9 @@
+{
+    "model": "ConvNeXt-Tiny",
+    "selected_trial": 5,
+    "selection_metric": "Validation Macro-F1",
+    "best_validation_macro_f1": 0.9638,
+    "test_accuracy": 0.940583265194876,
+    "test_macro_f1": 0.9399789509126714,
+    "test_evaluation_time_seconds": 37.93104815483093
+}

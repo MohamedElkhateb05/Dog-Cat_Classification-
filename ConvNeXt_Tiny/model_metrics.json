@@ -1,0 +1,12 @@
+{
+    "model": "ConvNeXt-Tiny",
+    "total_parameters": 27848581,
+    "trainable_parameters": 27848581,
+    "model_size_mb": 106.3,
+    "inference_time_ms_per_image": 5.85,
+    "inference_device": "cuda",
+    "benchmark_runs": 100,
+    "warmup_runs": 20,
+    "best_epoch": 5,
+    "best_validation_macro_f1": 0.9570055893630656
+}
