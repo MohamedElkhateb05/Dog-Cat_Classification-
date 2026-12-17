@@ -1,0 +1,9 @@
+{
+    "trial": 7,
+    "images_evaluated": 736,
+    "average_batch_inference_time_ms": 40.81918967386113,
+    "average_inference_time_per_image_ms": 2.5511993546163207,
+    "inference_throughput_images_per_second": 391.9725043009787,
+    "device": "cuda",
+    "precision": "FP16"
+}

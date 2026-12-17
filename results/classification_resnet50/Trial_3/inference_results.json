@@ -1,0 +1,8 @@
+{
+    "images_evaluated": 736,
+    "average_batch_inference_time_ms": 36.51671123915272,
+    "average_inference_time_per_image_ms": 2.282294452447045,
+    "inference_throughput_images_per_second": 438.15555829258307,
+    "device": "Tesla T4",
+    "precision": "Mixed Precision (FP16)"
+}

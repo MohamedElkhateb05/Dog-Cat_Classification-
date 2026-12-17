@@ -1,0 +1,13 @@
+{
+    "model": "ResNet50",
+    "selected_trial": 3,
+    "best_epoch": 5,
+    "validation_accuracy": 0.9470108695652174,
+    "validation_macro_f1": 0.9477164780529987,
+    "number_of_classes": 37,
+    "validation_images": 736,
+    "total_parameters": 23583845,
+    "model_weights_size_mb": 90.16827011108398,
+    "inference_time_per_image_ms": 2.282,
+    "inference_throughput_images_per_second": 438.156
+}

@@ -1,0 +1,18 @@
+{
+    "model": "ResNet50",
+    "trial": 8,
+    "input_size": 224,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 5e-06,
+    "weight_decay": 0.01,
+    "loss": "CrossEntropyLoss",
+    "max_epochs": 20,
+    "early_stopping_patience": 4,
+    "selection_metric": "Validation Macro-F1",
+    "mixed_precision": true,
+    "initialization": "ImageNet pretrained weights",
+    "best_epoch": 19,
+    "best_val_macro_f1": 0.9372253822741178,
+    "total_training_time_seconds": 782.9817945957184
+}
