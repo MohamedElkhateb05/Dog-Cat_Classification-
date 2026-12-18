@@ -1,0 +1,9 @@
+Trial,Freeze Configuration,Trainable Parameters,Best Validation Macro-F1 (%),Best Epoch,Training Time (min)
+1,No freezing,27848581,95.7,5,9.76
+2,Stem + Stage 1 + Downsample + Stage 2,26613541,95.53,5,6.65
+3,Stem + Stage 1,27605797,95.42,5,7.59
+4,Only final classifier layer,28453,95.51,20,9.6
+5,Stem through Stage 3 frozen,15500581,96.38,8,6.22
+6,Stem through Stage 2 frozen,26317861,95.42,6,6.98
+7,Last ConvNeXt block + classifier,4793125,96.1,10,6.68
+8,Stem only,27843685,94.38,3,7.47

@@ -1,0 +1,18 @@
+{
+    "model": "ConvNeXt-Tiny",
+    "selected_trial": 5,
+    "total_parameters": 27848581,
+    "trainable_parameters": 15500581,
+    "frozen_parameters": 12348000,
+    "checkpoint_size_mb": 106.30079174041748,
+    "inference_time_ms_per_image": 23.482165220011666,
+    "benchmark_runs": 100,
+    "warmup_runs": 20,
+    "input_shape": [
+        1,
+        3,
+        224,
+        224
+    ],
+    "device": "cuda"
+}
