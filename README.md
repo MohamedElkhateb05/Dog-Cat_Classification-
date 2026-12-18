@@ -234,8 +234,24 @@ Tables 1.2–1.5, confusion matrices, VAL-vs-K and mRMR curves, and the cost tab
 |---|---|
 | Classifiers | three fine-tuned networks (e.g. ResNet-50 / EfficientNet-B0, Swin-Tiny / ViT-B/16, ConvNeXt-Tiny) with the same augmentation, loss, optimiser, epoch budget and early stopping on VAL; compared with the best Milestone 1 K-NN |
 | Semantic segmentation | U-Net / DeepLabV3 / SegFormer with a pretrained encoder, 256×256, 3 classes (pet, background, border); mIoU, per-class IoU, pixel accuracy |
-| Instance segmentation | COCO-pretrained Mask R-CNN (torchvision), pet as one class; box / mask AP@0.5 and @0.5:0.95 |
+| Instance segmentation | `python scripts/run_m2_instance_segmentation.py`; COCO-pretrained torchvision Mask R-CNN, with trimap border pixels merged into the single pet instance. Select learning rate and early-stopped epoch by VAL mask AP; report box/mask AP@0.5 and @0.5:0.95 on VAL and TEST, and compare per-image pet IoU against Task 2 on the same TEST images. |
 | Hyper-parameter tuning | random search (≤ 30 trials, ≥ 5 hyper-parameters) on the best classifier; every trial logged, TEST once |
+
+### Task 3: instance segmentation
+
+Run Task 2 first so its trained semantic checkpoint exists at
+`checkpoints/m2_semantic_unet_resnet34_best.pth`. Then run:
+
+```bash
+python scripts/run_m2_instance_segmentation.py
+```
+
+By default this compares learning rates `0.001` and `0.005`, trains for up to 10
+epochs per trial, and early-stops after 3 epochs without VAL mask-AP improvement.
+All model selection is on VAL. Results include COCO box/mask AP, the selected
+checkpoint, training curves, and per-image pet IoU comparisons against the
+semantic model on the fixed TEST split. Adjust `--learning-rates`,
+`--max-epochs`, `--patience`, or `--batch-size` as needed for available hardware.
 
 ---
 
