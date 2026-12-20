@@ -47,7 +47,7 @@ def seed_everything(seed: int = SEED) -> None:
 def repo_paths(root: Path) -> tuple[Path, Path, Path]:
     data_dir = root / "data"
     splits_file = data_dir / "splits" / "splits.json"
-    results_dir = root / "results" / "milestone2" / "classification" / "swin_tiny" / "runs"
+    results_dir = root / "results" / "task1_transformer"
     return data_dir, splits_file, results_dir
 
 
@@ -312,7 +312,7 @@ def run_knn(root: Path, split: str) -> tuple[dict, np.ndarray] | None:
 
 def load_m1_knn_test_reference(root: Path, results_dir: Path) -> dict | None:
     """Reuse already-recorded Milestone 1 TEST metrics; do not evaluate TEST again."""
-    metrics_path = root / "results" / "milestone1" / "knn" / "task7_final_metrics.csv"
+    metrics_path = root / "results" / "task7_final_metrics.csv"
     if not metrics_path.exists():
         return None
     with metrics_path.open("r", newline="", encoding="utf-8") as stream:
@@ -327,7 +327,7 @@ def load_m1_knn_test_reference(root: Path, results_dir: Path) -> dict | None:
                         for name in ("X_backbone_train.npy", "y_train.npy")
                         if (feature_dir / name).exists())
     inference_ms = None
-    cost_path = root / "results" / "milestone1" / "cost" / "task8_cost_table.csv"
+    cost_path = root / "results" / "task8_cost_table.csv"
     if cost_path.exists():
         with cost_path.open("r", newline="", encoding="utf-8") as stream:
             cost_rows = list(csv.DictReader(stream))
@@ -336,7 +336,7 @@ def load_m1_knn_test_reference(root: Path, results_dir: Path) -> dict | None:
                      and r.get("record_type") == "task7_knn"), None)
         if cost and cost.get("prediction_ms_per_image"):
             inference_ms = float(cost["prediction_ms_per_image"])
-    confusion_path = root / "results" / "milestone1" / "knn" / "task7_confusion_backbone_knn.csv"
+    confusion_path = root / "results" / "task7_confusion_backbone_knn.csv"
     if confusion_path.exists():
         shutil.copy2(confusion_path, results_dir / "knn_test_confusion_from_m1.csv")
     return {"accuracy": float(row["test_accuracy"]),

@@ -2,7 +2,7 @@
 
 Copied here unchanged so that every later task (handcrafted features, BoVW, ...) can
 import the SAME preprocessing instead of re-implementing it. The chosen configuration
-is read from results/milestone1/preprocessing/best_preprocessing.json.
+is read from results/best_preprocessing.json.
 """
 import json
 
@@ -113,8 +113,8 @@ def preprocess_image(pil_img, size=(128, 128), filter_type='none', contrast_mode
 # Added for Task 2 / Task 4
 # ---------------------------------------------------------------------------
 def load_best_config() -> dict:
-    """The winning Task-1 configuration (results/milestone1/preprocessing/best_preprocessing.json)."""
-    with open(RESULTS_DIR / "milestone1" / "preprocessing" / "best_preprocessing.json", encoding="utf-8") as f:
+    """The winning Task-1 configuration (results/best_preprocessing.json)."""
+    with open(RESULTS_DIR / "best_preprocessing.json", encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -1,0 +1,13 @@
+{
+  "trial": 9,
+  "lr": 0.002,
+  "weight_decay": 0.05,
+  "batch_size": 16,
+  "dropout": 0.2,
+  "smoothing": 0.1,
+  "best_epoch": 7,
+  "epochs_run": 11,
+  "val_accuracy": 0.9633152173913043,
+  "val_macro_f1": 0.9637477167571028,
+  "train_seconds": 2.94
+}
