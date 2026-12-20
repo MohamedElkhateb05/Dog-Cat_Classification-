@@ -651,7 +651,6 @@ Dog-Cat_Classification-/
 - [x] Demonstration notebook that reproduces one table in a few minutes (`notebooks/demo_table_1_3.ipynb`)
 - [x] Milestone 2 experiments: three classifiers, random search, U-Net, Mask R-CNN
 - [x] PetScope dashboard with live inference
-- [ ] Restore the `tests/` source files (only compiled caches are in the folder now)
 - [ ] Milestone 2 report
 - [ ] Tag `m2-final`
 - [ ] Oral assessment: every member can explain and modify any part of the code
