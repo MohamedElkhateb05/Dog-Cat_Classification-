@@ -1,0 +1,3 @@
+protocol,correct,total,val_accuracy,val_macro_f1
+M1 TRAIN standardization,691,736,0.9388586957,0.9389086419
+Swin branch raw embeddings,692,736,0.9402173913,0.9403748476

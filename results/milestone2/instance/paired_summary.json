@@ -1,0 +1,10 @@
+{
+  "images": 3669,
+  "mask_rcnn_mean_iou": 0.872583419574399,
+  "unet_original_mean_iou": 0.6655306168674888,
+  "unet_border_merged_mean_iou": 0.9070995331791752,
+  "difference_pp": -3.4516113604776097,
+  "mask_rcnn_wins": 690,
+  "unet_wins": 2972,
+  "ties": 7
+}

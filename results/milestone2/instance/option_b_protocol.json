@@ -1,0 +1,37 @@
+{
+  "configuration": "B",
+  "train": 2944,
+  "val": 736,
+  "test": 3669,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "split_sha256": "5631cbe4103b53d09172f175d7ed114f6d14f92e1c53f3006535d1b030d13435",
+  "seed": 42,
+  "batch_size": 2,
+  "epochs": 2,
+  "learning_rates": [
+    0.001,
+    0.005
+  ],
+  "threads": 6,
+  "min_size": 128,
+  "max_size": 160,
+  "backbone_and_fpn_frozen": true,
+  "rpn_pre_nms": [
+    200,
+    100
+  ],
+  "rpn_post_nms": [
+    100,
+    50
+  ],
+  "roi_batch_size": 64,
+  "detections_per_image": 3,
+  "pretraining": "COCO_V1",
+  "border_merged": true,
+  "optimizer": "SGD",
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "selection": "highest VAL mask AP 0.50:0.95 across epochs and rates"
+}

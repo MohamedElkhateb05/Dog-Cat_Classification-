@@ -1,1 +1,4 @@
-ConvNeXt_Tiny/**/*.pth filter=lfs diff=lfs merge=lfs -text
+checkpoints/classification/convnext_tiny/**/*.pth filter=lfs diff=lfs merge=lfs -text
+checkpoints/classification/convnext_tiny/tuning/best_convnext_tiny.pt filter=lfs diff=lfs merge=lfs -text
+checkpoints/m2_semantic_unet_resnet34_best.pth filter=lfs diff=lfs merge=lfs -text
+checkpoints/instance/option_b_trial_1.pt filter=lfs diff=lfs merge=lfs -text
