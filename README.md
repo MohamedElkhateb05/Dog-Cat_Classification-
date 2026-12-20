@@ -1,16 +1,44 @@
-# Dog-Cat Classification (CSE480: Machine Vision)
+<p align="center"><img src="app/assets/logo.svg" width="62" alt="PetScope paw logo"></p>
 
-**Oxford-IIIT Pet: 37-breed classification and segmentation**
-Ain Shams University, Faculty of Engineering, Mechatronics Engineering Department, Fall 2026
+<h1 align="center">PetScope 🐾</h1>
+<p align="center"><strong>Dog and cat breed classification · Semantic and instance segmentation</strong><br>
+CSE480 Machine Vision · Ain Shams University · Faculty of Engineering · Mechatronics Engineering · Fall 2026</p>
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c?logo=pytorch&logoColor=white)
-![timm](https://img.shields.io/badge/timm-0.9+-orange?logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3+-f7931e?logo=scikit-learn&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-5c3ee8?logo=opencv&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+<p align="center">
+  <a href="#get-the-dashboard-and-weights">Get started</a> ·
+  <a href="docs/demo/petscope.mp4">▶ Full demo (16 s)</a> ·
+  <a href="#live-lab">Try a photo</a> ·
+  <a href="#dashboard-tour">Dashboard tour</a> ·
+  <a href="#milestone-2-responsibilities">Meet the team</a>
+</p>
 
-📄 **Milestone 1 report:** [`report/Milestone1_Report.pdf`](report/Milestone1_Report.pdf) · 🏷️ **Milestone 1 tag:** `m1-final`
+<p align="center">
+  <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-163747?logo=python&logoColor=white">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-CPU-007C68?logo=pytorch&logoColor=white">
+  <img alt="Dash and Plotly" src="https://img.shields.io/badge/Dash-Plotly-365EA5?logo=plotly&logoColor=white">
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-163747">
+</p>
+
+## 🎬 One photo, three predictions
+
+Watch a Bengal and a Samoyed go through **Live Lab**. ConvNeXt-Tiny ranks the breeds, U-Net traces the pet and its border, and Mask R-CNN draws the instance mask and bounding box. Watch the orange outline as the opacity changes around the Bengal’s tail.
+
+<p align="center">
+  <a href="docs/demo/petscope.mp4"><img src="docs/demo/petscope.gif" width="840" alt="Live Lab runs three models on Bengal and Samoyed photos and adjusts the semantic mask opacity"></a>
+</p>
+
+[Download the full-resolution MP4](https://raw.githubusercontent.com/MohamedElkhateb05/Dog-Cat_Classification-/main/docs/demo/petscope.mp4) · [View a still image](docs/screenshots/live.png)
+
+## 📊 Oxford-IIIT Pet at a glance
+
+| Photos | Breeds | Best K-NN | Best ConvNeXt-Tiny | Live Lab classifier |
+|:--:|:--:|:--:|:--:|:--:|
+| **7,349** | **37** | **90.76%** | **94.06%** | **92.34%** |
+| TRAIN + VAL + TEST | 12 cat · 25 dog | 3,330 correct | 3,451 correct | 3,388 correct |
+
+On the same 3,669 TEST photos, the best ConvNeXt-Tiny classified **121 more pets correctly** than the best K-NN. Live Lab uses the separate head-search trial 9. [Compare the five evaluated settings](results/milestone2/classification/convnext_tiny/tuning/evaluated_models.csv).
+
+📄 [Milestone 1 report](report/Milestone1_Report.pdf) · [Classifiers](results/milestone2/classification/comparison/table_2_1_classifiers.csv) · [Semantic segmentation](results/milestone2/semantic/table_2_2_semantic_segmentation.csv) · [Instance segmentation](results/milestone2/instance/table_2_3_instance_segmentation.csv) · [Tuning trials](results/milestone2/classification/convnext_tiny/tuning/table_2_4_convnext_tuning.csv)
 
 ---
 
@@ -18,7 +46,12 @@ Ain Shams University, Faculty of Engineering, Mechatronics Engineering Departmen
 
 PetScope is a local Dash and Plotly app for exploring both milestones and running PyTorch inference on CPU. [Jump to setup](#run-petscope) · [Try a photo](#live-lab) · [Explore results](#dashboard-tour)
 
+<details>
+<summary>📸 Preview the dashboard overview</summary>
+
 ![PetScope overview with TEST scores, split counts and a Samoyed sample](docs/screenshots/overview.png)
+
+</details>
 
 ### Get the dashboard and weights
 
@@ -439,6 +472,20 @@ resolution, freezing and epoch settings. Its defaults were not used for Table 2.
 | Mariam Nabil | 23P0372 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
 | Yousef Ahmed | 24P0183 | Task 5 (feature matrix and dictionary), Task 6 (mRMR) |
 | Yousef Soliman | 23P0421 | Task 7 (1-NN / K-NN), Task 8 (results and cost) |
+
+### Milestone 2 responsibilities
+
+| Task | Member | Assigned work |
+|---|---|---|
+| 1 · Advanced classifiers | Mohammed Hisham | Fine-tune ResNet-50 as the CNN classifier and draw its architecture diagram. |
+| 1 · Advanced classifiers | Mariam Nabil | Fine-tune ConvNeXt-Tiny as the third classifier and draw its architecture diagram. |
+| 1 · Advanced classifiers | Yousef Soliman | Fine-tune Swin-Tiny and draw its architecture diagram. Compare all three classifiers with the best Milestone 1 K-NN. Run a random search on the best classifier by VAL performance, varying at least five hyperparameters across at most 30 trials. |
+| 2 · Semantic segmentation | Mohammed Ashraf | Train U-Net on 256 × 256 images with three trimap classes, nearest-neighbor mask resizing and pixel-wise cross-entropy. Report mean IoU, per-class IoU and pixel accuracy on VAL and TEST. |
+| 3 · Instance segmentation | Yousef Ahmed | Convert trimaps to instance targets and fine-tune COCO-pretrained Mask R-CNN. Report box and mask AP at IoU 0.50 and averaged over 0.50–0.95 on VAL and TEST. Compare pet IoU with Task 2 on the same TEST images. |
+
+**Shared classifier protocol.** Use 224 × 224 inputs and the same augmentation, loss, optimizer, epoch budget and early stopping rule. Limit the initial comparison to eight trials per model.
+
+**Evaluation protocol.** Keep the original [Milestone 1 splits](data/splits/splits.json) with seed 42. Tune and select settings on VAL only. Evaluate each final selection once on TEST.
 
 ---
 
