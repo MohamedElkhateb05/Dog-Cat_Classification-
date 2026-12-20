@@ -24,7 +24,9 @@ from torchvision.transforms import InterpolationMode
 from torchvision.transforms import functional as TF
 
 from src.instance_targets import pet_instance_from_trimap
-from src.shared import RAW_DIR, RESULTS_DIR, get_datasets
+from src.shared import RAW_DIR, ROOT_DIR, get_datasets
+
+RESULTS_DIR = ROOT_DIR / "results" / "milestone2" / "instance"
 
 
 SEED = 42
@@ -525,7 +527,7 @@ def run(
     if max_epochs < 1 or patience < 1 or batch_size < 1:
         raise ValueError("max_epochs, patience, and batch_size must be positive.")
     semantic_checkpoint = Path(semantic_checkpoint or (
-        RESULTS_DIR.parent / "checkpoints" / "m2_semantic_unet_resnet34_best.pth"
+        ROOT_DIR / "checkpoints" / "m2_semantic_unet_resnet34_best.pth"
     ))
     if not semantic_checkpoint.is_file():
         raise FileNotFoundError(
@@ -555,7 +557,7 @@ def run(
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    checkpoint_dir = RESULTS_DIR.parent / "checkpoints"
+    checkpoint_dir = ROOT_DIR / "checkpoints"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
     trial_results = []

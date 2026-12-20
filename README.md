@@ -46,7 +46,7 @@ flowchart LR
         E --> I["Task 7 and 8: Scratch K-NN<br/>K=5, cosine, 90.8% TEST"]
     end
 
-    subgraph M2Plan["4. Milestone 2 (Planned)"]
+    subgraph M2Plan["4. Milestone 2 (In progress)"]
         B --> J["Fine-Tune 3 Classifiers<br/>and Random Search"]
         B --> K["Semantic Seg 256x256<br/>and Mask R-CNN"]
     end
@@ -95,7 +95,11 @@ Dog-Cat_Classification-/
 │   ├── backbone/                  # Task 3: X_backbone_{split}.npy, y_{split}.npy
 │   ├── bovw/                      # Task 4: bovw_{split}_X.npy (k=100), bovw_k{100,200,500}_*, vocab_k*.npy
 │   └── all/                       # Task 5/6: X_all_{split}.npy (3,096 cols), X_mrmr_k{20,50,100}_{split}.npy
+├── checkpoints/classification/convnext_tiny/  # Git LFS weights
+├── docs/task1_transformer/        # Swin architecture and experiment notes
 ├── notebooks/
+│   ├── milestone2/                # ResNet-50 and ConvNeXt-Tiny Colab notebooks
+│   ├── 09_m2_semantic_segmentation.ipynb
 │   ├── 01_preprocessing.ipynb     # Task 1
 │   ├── 03_transformer_backbone.ipynb  # Task 3
 │   ├── 07_nearest_neighbors.ipynb # Task 7/8
@@ -103,15 +107,24 @@ Dog-Cat_Classification-/
 ├── report/
 │   ├── Milestone1_Report.pdf      # full Milestone 1 report (+ .docx source)
 │   └── Tasks_5_and_6_Report.pdf
-├── results/                       # tables (CSV) and figures (PNG); see the table map below
-│   └── figures/
+├── results/
+│   ├── milestone1/
+│   │   ├── eda/                   # dataset distributions, sizes, samples and PCA
+│   │   ├── preprocessing/         # Table 1.1 and Figures 1.1, 1.1b and 1.2
+│   │   ├── handcrafted/           # Task 2 descriptors
+│   │   ├── backbone/              # Task 3 metadata, validation, PCA and diagram
+│   │   ├── bovw/                  # Task 4 vocabulary experiments
+│   │   ├── feature_selection/     # mRMR scores and plots
+│   │   ├── knn/                   # validation grid, test metrics and confusion matrices
+│   │   └── cost/                  # Task 8 timing and Table 1.5
+│   └── milestone2/
+│       ├── classification/        # resnet50, convnext_tiny, swin_tiny
+│       └── semantic/              # Table 2.2, trial histories, mask metrics and figures
 ├── scripts/
-│   ├── run_task2.py   run_task4.py   run_task5.py   run_task6.py
-│   ├── make_table_1_5.py          # builds Table 1.5 (cost)
-│   ├── make_fig_1_1b.py           # Figure 1.1b (normalisation / resizing examples)
-│   ├── make_m1_figures.py         # Swin-Tiny diagram + TEST summary figure
-│   └── generate_task5_6_report.py
+│   ├── milestone1/                # feature extraction, selection, report figures and tables
+│   └── milestone2/                # semantic notebook builder and Mask R-CNN runner
 ├── src/
+│   ├── task1_transformer.py       # fine-tuned Swin-Tiny
 │   ├── shared.py                  # dataset download, fixed splits, constants
 │   ├── preprocessing.py           # Task 1: filters, contrast, normalisation, resize (from scratch)
 │   ├── data_utils.py              # iterate over splits
@@ -120,7 +133,6 @@ Dog-Cat_Classification-/
 │   ├── feature_matrix.py          # Task 5: ALL matrix + merged dictionary
 │   ├── mrmr_selection.py          # Task 6: mRMR
 │   └── knn.py                     # Task 7: from-scratch 1-NN / K-NN, metrics
-├── tests/                         # pytest: handcrafted, BoVW, feature matrix, mRMR
 ├── requirements.txt
 └── LICENSE
 ```
@@ -138,7 +150,6 @@ pip install -r requirements.txt
 python -c "from src.shared import load_splits; print(load_splits()['counts'])"
 # {'train': 2944, 'val': 736, 'test': 3669}
 
-python -m pytest tests -v            # unit tests
 ```
 
 ### ▶️ Demo (under a minute)
@@ -149,13 +160,13 @@ Open **`notebooks/demo_table_1_3.ipynb`** and run all cells: it recomputes Table
 | Step | Command | Output |
 |---|---|---|
 | Task 1 | run `notebooks/01_preprocessing.ipynb` | Table 1.1, `best_preprocessing.json` |
-| Task 2 | `python scripts/run_task2.py` | `features/handcrafted/` |
+| Task 2 | `python scripts/milestone1/run_task2.py` | `features/handcrafted/` |
 | Task 3 | run `notebooks/03_transformer_backbone.ipynb` | `features/backbone/` |
-| Task 4 | `python scripts/run_task4.py --recompute` | `features/bovw/` |
-| Task 5 | `python scripts/run_task5.py` | `features/all/X_all_*` |
-| Task 6 | `python scripts/run_task6.py` | Table 1.4, `features/all/X_mrmr_*` |
+| Task 4 | `python scripts/milestone1/run_task4.py --recompute` | `features/bovw/` |
+| Task 5 | `python scripts/milestone1/run_task5.py` | `features/all/X_all_*` |
+| Task 6 | `python scripts/milestone1/run_task6.py` | Table 1.4, `features/all/X_mrmr_*` |
 | Task 7/8 | run `notebooks/07_nearest_neighbors.ipynb` | Tables 1.2, 1.3, confusion matrices, timing |
-| Table 1.5 | `python scripts/make_table_1_5.py` | `results/table_1_5_cost.csv` |
+| Table 1.5 | `python scripts/milestone1/make_table_1_5.py` | `results/milestone1/cost/table_1_5_cost.csv` |
 
 ---
 
@@ -184,7 +195,7 @@ Winner: `05_contrast_stretch`, **12.36 %** VAL 1-NN (baseline 11.41 %).
 | Pooled HOG | HOG blocks averaged over a 2×2 grid | 144 |
 | **All handcrafted** | concatenation | **2,228** |
 
-Extraction: 14.7 ms per image. Verified against scikit-image in `tests/test_handcrafted.py`.
+Extraction: 14.7 ms per image. Verified against scikit-image during Milestone 1.
 
 ### Task 3: Frozen transformer backbone
 `swin_tiny_patch4_window7_224` (timm, `ms_in1k` ImageNet-1K weights), `num_classes=0`, all layers frozen. Input 224×224 + ImageNet normalisation, output a **768-D** global-average-pooled vector. About 27.5 M parameters, 83 ms per image on CPU.
@@ -216,26 +227,40 @@ Tables 1.2–1.5, confusion matrices, VAL-vs-K and mRMR curves, and the cost tab
 
 | Table | Content | File |
 |---|---|---|
-| **1.1** | Preprocessing ablation | `results/table_1_1_preprocessing.csv` |
-| **1.2** | Feature sets: 1-NN and K-NN acc. / macro-F1 on VAL and TEST | `results/task7_final_metrics.csv`, `results/task7_1nn_val.csv` |
-| | Confusion matrices (every set, 1-NN and K-NN) | `results/task7_confusion_{set}_{1nn,knn}.csv` |
-| **1.3** | K-NN grid (K × distance) per feature set | `results/task7_knn_val_grid.csv`, `results/task7_best_val_settings.csv` |
-| **1.4** | mRMR for k = 20, 50, 100 | `results/task1_4_feature_selection.csv` (+ `.json` with selected features) |
-| **1.5** | Cost | `results/table_1_5_cost.csv` (built by `scripts/make_table_1_5.py`), `results/task8_cost_table.csv` |
-| | BoVW vocabulary choice / extraction times | `results/task4_vocab_selection.csv`, `results/task2_extraction_time.csv`, `results/task4_extraction_time.csv`, `results/backbone_metadata.json` |
+| **1.1** | Preprocessing ablation | `results/milestone1/preprocessing/table_1_1_preprocessing.csv` |
+| **1.2** | Feature sets: 1-NN and K-NN acc. / macro-F1 on VAL and TEST | `results/milestone1/knn/task7_final_metrics.csv`, `results/milestone1/knn/task7_1nn_val.csv` |
+| | Confusion matrices (every set, 1-NN and K-NN) | `results/milestone1/knn/task7_confusion_{set}_{1nn,knn}.csv` |
+| **1.3** | K-NN grid (K × distance) per feature set | `results/milestone1/knn/task7_knn_val_grid.csv`, `results/milestone1/knn/task7_best_val_settings.csv` |
+| **1.4** | mRMR for k = 20, 50, 100 | `results/milestone1/feature_selection/task1_4_feature_selection.csv` (+ `.json` with selected features) |
+| **1.5** | Cost | `results/milestone1/cost/table_1_5_cost.csv` (built by `scripts/milestone1/make_table_1_5.py`), `results/milestone1/cost/task8_cost_table.csv` |
+| | BoVW vocabulary choice / extraction times | `results/milestone1/bovw/task4_vocab_selection.csv`, `results/milestone1/handcrafted/task2_extraction_time.csv`, `results/milestone1/bovw/task4_extraction_time.csv`, `results/milestone1/backbone/backbone_metadata.json` |
 
-**Figures:** preprocessing examples (`results/fig_1_1_*` filters/contrast, `results/fig_1_1b_*` normalisation/resizing) and VAL accuracy (`fig_1_2_*`), colour/LBP/GLCM by breed and HOG/LBP maps (`results/figures/task2_*`), SIFT keypoints and vocabulary size (`results/figures/task4_*`), backbone PCA (`results/fig_task3_backbone_pca.png`), Swin-Tiny block diagram and TEST summary (`results/figures/fig_m1_*`), VAL accuracy vs K (`results/task7_val_accuracy_vs_k.png`), confusion matrices (`results/task7_confusion_matrices_knn.png`), mRMR VAL accuracy vs k (`results/task8_mrmr_val_accuracy_vs_k.png`).
+**Figures:** preprocessing examples (`results/milestone1/preprocessing/fig_1_1_*` filters/contrast, `results/milestone1/preprocessing/fig_1_1b_*` normalisation/resizing) and VAL accuracy (`fig_1_2_*`), colour/LBP/GLCM by breed and HOG/LBP maps (`results/milestone1/handcrafted/task2_*`), SIFT keypoints and vocabulary size (`results/milestone1/bovw/task4_*`), backbone PCA (`results/milestone1/backbone/fig_task3_backbone_pca.png`), Swin-Tiny block diagram and TEST summary (`results/milestone1/backbone/fig_m1_swin_tiny_diagram.png` and `results/milestone1/knn/fig_m1_test_accuracy_summary.png`), VAL accuracy vs K (`results/milestone1/knn/task7_val_accuracy_vs_k.png`), confusion matrices (`results/milestone1/knn/task7_confusion_matrices_knn.png`), mRMR VAL accuracy vs k (`results/milestone1/feature_selection/task8_mrmr_val_accuracy_vs_k.png`).
 
 ---
 
-## 🚀 Milestone 2: advanced classification and segmentation (planned)
+## 🚀 Milestone 2: advanced classification and segmentation
 
-| Part | Plan |
-|---|---|
-| Classifiers | three fine-tuned networks (e.g. ResNet-50 / EfficientNet-B0, Swin-Tiny / ViT-B/16, ConvNeXt-Tiny) with the same augmentation, loss, optimiser, epoch budget and early stopping on VAL; compared with the best Milestone 1 K-NN |
-| Semantic segmentation | U-Net / DeepLabV3 / SegFormer with a pretrained encoder, 256×256, 3 classes (pet, background, border); mIoU, per-class IoU, pixel accuracy |
-| Instance segmentation | `python scripts/run_m2_instance_segmentation.py`; COCO-pretrained torchvision Mask R-CNN, with trimap border pixels merged into the single pet instance. Select learning rate and early-stopped epoch by VAL mask AP; report box/mask AP@0.5 and @0.5:0.95 on VAL and TEST, and compare per-image pet IoU against Task 2 on the same TEST images. |
-| Hyper-parameter tuning | random search (≤ 30 trials, ≥ 5 hyper-parameters) on the best classifier; every trial logged, TEST once |
+### Task 1: breed classification
+
+| Model | Implementation | Saved experiments |
+|---|---|---|
+| ResNet-50 | [Colab notebook](notebooks/milestone2/resnet50.ipynb) | [Eight trials and test metrics](results/milestone2/classification/resnet50/) |
+| ConvNeXt-Tiny | [Colab notebook](notebooks/milestone2/convnext_tiny.ipynb) | [Selected trial 5](results/milestone2/classification/convnext_tiny/Final/) |
+| Swin-Tiny | [Training script](src/task1_transformer.py) and [architecture](docs/task1_transformer/README.md) | [Initial trials and random search](results/milestone2/classification/swin_tiny/) |
+
+The Colab notebooks use Google Drive for training outputs. The repository holds exported results.
+New Swin runs write to `results/milestone2/classification/swin_tiny/runs/` to protect the original logs.
+ConvNeXt checkpoints use Git LFS under `checkpoints/classification/convnext_tiny/`.
+
+ConvNeXt-Tiny led the initial validation comparison with 96.38% macro-F1. The 24-trial
+Swin search is a separate experiment. The required search on the validation winner remains pending.
+
+### Task 2: semantic segmentation
+
+The [U-Net notebook](notebooks/09_m2_semantic_segmentation.ipynb) trains a ResNet-34 encoder
+and predicts pet, background and border at 256 × 256.
+[Table 2.2](results/milestone2/semantic/table_2_2_semantic_segmentation.csv) records the three validation trials and test metrics.
 
 ### Task 3: instance segmentation
 
@@ -243,12 +268,12 @@ Run Task 2 first so its trained semantic checkpoint exists at
 `checkpoints/m2_semantic_unet_resnet34_best.pth`. Then run:
 
 ```bash
-python scripts/run_m2_instance_segmentation.py
+python scripts/milestone2/run_m2_instance_segmentation.py
 ```
 
 By default this compares learning rates `0.001` and `0.005`, trains for up to 10
 epochs per trial, and early-stops after 3 epochs without VAL mask-AP improvement.
-All model selection is on VAL. Results include COCO box/mask AP, the selected
+All model selection is on VAL. The script writes to `results/milestone2/instance/` when run. Outputs include COCO box/mask AP, the selected
 checkpoint, training curves, and per-image pet IoU comparisons against the
 semantic model on the fixed TEST split. Adjust `--learning-rates`,
 `--max-epochs`, `--patience`, or `--batch-size` as needed for available hardware.
@@ -264,13 +289,14 @@ semantic model on the fixed TEST split. Adjust `--learning-rates`,
 | Decisions | preprocessing, vocabulary size, K, distance, mRMR k: **VAL only** |
 | TEST | never used for a decision; evaluated once per chosen setting |
 | Seeds | 42 (split, descriptor sampling, k-means, NumPy) |
-| Hardware | CPU only in Milestone 1; logged per row in `results/table_1_5_cost.csv` |
+| Hardware | CPU only in Milestone 1; logged per row in `results/milestone1/cost/table_1_5_cost.csv` |
 
 ---
 
 ## 📝 Submission checklist
 
-- [x] Repository with `src/`, `tests/`, `features/`, `results/`, `notebooks/`, `report/`
+- [ ] Restore the required `tests/` directory before submission.
+- [x] Repository with `src/`, `features/`, `results/`, `notebooks/`, `report/`
 - [x] Tag `m1-final`
 - [ ] Tag `m2-final`
 - [x] Milestone 1 report (PDF in `report/`)
