@@ -1,3 +1,0 @@
-model,val_accuracy,val_macro_f1
-Swin-Tiny fine-tuned,0.9510869565217391,0.951639674352377
-"Milestone 1 Swin K-NN (k=5, cosine)",0.9402173913043478,0.9403748476112934

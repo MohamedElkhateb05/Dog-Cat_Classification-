@@ -22,6 +22,3 @@ features/bovw/sift_cache_*.npz
 
 !features/
 !features/**
-!/checkpoints/classification/convnext_tiny/tuning/best_convnext_tiny.pt
-!/checkpoints/m2_semantic_unet_resnet34_best.pth
-!/checkpoints/instance/option_b_trial_1.pt

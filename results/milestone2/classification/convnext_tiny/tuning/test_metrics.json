@@ -1,9 +1,0 @@
-{
-  "trial": 9,
-  "test_accuracy": 0.9234123739438539,
-  "test_macro_f1": 0.9232302785201936,
-  "correct": 3388,
-  "images": 3669,
-  "parameters": 27848581,
-  "trainable_parameters": 28453
-}

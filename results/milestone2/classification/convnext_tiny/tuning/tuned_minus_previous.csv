@@ -1,5 +1,0 @@
-reference,setting,val_f1_change_pp,test_accuracy_change_pp,test_f1_change_pp,correct_change
-M1 K-NN,k=5 cosine,2.483907,1.580812,1.705661,58
-ResNet-50,initial 3,1.603124,0.654129,0.695283,24
-Swin-Tiny,random search 12,0.667325,-1.635323,-1.607758,-60
-ConvNeXt-Tiny,initial 5,-0.001895,-1.717089,-1.674867,-63
