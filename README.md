@@ -660,26 +660,15 @@ Dog-Cat_Classification-/
 
 ## 👥 Team
 
-| Member | Student code | Milestone 1 tasks |
-|---|---|---|
-| Mohammed Ashraf | 23P0402 | Task 1 (preprocessing), Task 3 (transformer backbone), repo setup and shared splits |
-| Mohammed Hisham | 23P0429 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
-| Mariam Nabil | 23P0372 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) |
-| Yousef Ahmed | 24P0183 | Task 5 (feature matrix and dictionary), Task 6 (mRMR) |
-| Yousef Soliman | 23P0421 | Task 7 (1-NN / K-NN), Task 8 (results and cost) |
-
-### Milestone 2 responsibilities
-
-| Task | Member | Assigned work |
-|---|---|---|
-| 1 · Advanced classifiers | Mohammed Hisham | Fine-tune ResNet-50 as the CNN classifier and draw its architecture diagram. |
-| 1 · Advanced classifiers | Mariam Nabil | Fine-tune ConvNeXt-Tiny as the third classifier and draw its architecture diagram. |
-| 1 · Advanced classifiers | Yousef Soliman | Fine-tune Swin-Tiny and draw its architecture diagram. Compare all three classifiers with the best Milestone 1 K-NN. Run a random search on the best classifier by VAL performance, varying at least five hyperparameters across at most 30 trials. |
-| 2 · Semantic segmentation | Mohammed Ashraf | Train U-Net on 256 × 256 images with three trimap classes, nearest-neighbor mask resizing and pixel-wise cross-entropy. Report mean IoU, per-class IoU and pixel accuracy on VAL and TEST. |
-| 3 · Instance segmentation | Yousef Ahmed | Convert trimaps to instance targets and fine-tune COCO-pretrained Mask R-CNN. Report box and mask AP at IoU 0.50 and averaged over 0.50–0.95 on VAL and TEST. Compare pet IoU with Task 2 on the same TEST images. |
+| Member | Student code | Milestone 1 tasks | Milestone 2 tasks |
+|---|---|---|---|
+| Mohammed Ashraf | 23P0402 | Task 1 (preprocessing), Task 3 (transformer backbone), repo setup and shared splits | Task 2 (U-Net semantic segmentation, trimap preparation, per-class IoU and pixel accuracy) |
+| Mohammed Hisham | 23P0429 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) | Task 1 (ResNet-50 fine-tuning and architecture diagram) |
+| Mariam Nabil | 23P0372 | Task 2 (handcrafted descriptors), Task 4 (Bag of Visual Words) | Task 1 (ConvNeXt-Tiny fine-tuning and architecture diagram) |
+| Yousef Ahmed | 24P0183 | Task 5 (feature matrix and dictionary), Task 6 (mRMR) | Task 3 (instance targets, Mask R-CNN fine-tuning, box and mask AP, pet IoU comparison with U-Net) |
+| Yousef Soliman | 23P0421 | Task 7 (1-NN / K-NN), Task 8 (results and cost) | Task 1 (Swin-Tiny fine-tuning and architecture diagram, classifier comparison with K-NN, random search) |
 
 ---
-
 ## 📜 License
 
 MIT License, see [`LICENSE`](LICENSE).
