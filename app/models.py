@@ -3,6 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import base64
 import io
+import json
 import threading
 import time
 import numpy as np
@@ -35,14 +36,18 @@ def load_model(which):
     import torch
     import torchvision.models as tv
     torch.set_num_threads(6)
-    files={"breed":"classification/convnext_tiny/tuning/best_convnext_tiny.pt",
+    files={"breed":"classification/convnext_tiny/Trial_5/convnext_tiny_trial5_best.pth",
            "semantic":"m2_semantic_unet_resnet34_best.pth","instance":"instance/option_b_trial_1.pt"}
     path=ROOT/"checkpoints"/files[which]
     if not path.is_file() or path.stat().st_size<1000:
         raise FileNotFoundError(files[which])
     ck=torch.load(path,map_location="cpu",weights_only=True)
     if which=="breed":
-        model=tv.convnext_tiny(weights=None,num_classes=37)
+        # Trial 5 stores a raw state dict. The notebook uses the split file's class order.
+        labels=json.loads((ROOT/"data/splits/splits.json").read_bytes())["classes"]
+        model=tv.convnext_tiny(weights=None,num_classes=len(labels))
+        model.load_state_dict(ck)
+        return model.eval(),labels
     elif which=="semantic":
         import segmentation_models_pytorch as smp
         model=smp.Unet(encoder_name="resnet34",encoder_weights=None,in_channels=3,classes=3)

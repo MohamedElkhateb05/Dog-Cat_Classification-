@@ -31,12 +31,12 @@ Watch a Bengal and a Samoyed go through **Live Lab**. ConvNeXt-Tiny ranks the br
 
 ## 📊 Oxford-IIIT Pet at a glance
 
-| Photos | Breeds | Best K-NN | Best ConvNeXt-Tiny | Live Lab classifier |
+| Photos | Breeds | Best K-NN | Live Lab (Trial 5) | Head search (Trial 9) |
 |:--:|:--:|:--:|:--:|:--:|
 | **7,349** | **37** | **90.76%** | **94.06%** | **92.34%** |
 | TRAIN + VAL + TEST | 12 cat · 25 dog | 3,330 correct | 3,451 correct | 3,388 correct |
 
-On the same 3,669 TEST photos, the best ConvNeXt-Tiny classified **121 more pets correctly** than the best K-NN. Live Lab uses the separate head-search trial 9. [Compare the five evaluated settings](results/milestone2/classification/convnext_tiny/tuning/evaluated_models.csv).
+On the same 3,669 TEST photos, the best ConvNeXt-Tiny classified **121 more pets correctly** than the best K-NN. Live Lab uses the original Trial 5 checkpoint. The demo recording predates this switch. [Compare the five evaluated settings](results/milestone2/classification/convnext_tiny/tuning/evaluated_models.csv).
 
 📄 [Milestone 1 report](report/Milestone1_Report.pdf) · [Classifiers](results/milestone2/classification/comparison/table_2_1_classifiers.csv) · [Semantic segmentation](results/milestone2/semantic/table_2_2_semantic_segmentation.csv) · [Instance segmentation](results/milestone2/instance/table_2_3_instance_segmentation.csv) · [Tuning trials](results/milestone2/classification/convnext_tiny/tuning/table_2_4_convnext_tuning.csv)
 
@@ -134,7 +134,7 @@ If you already have the branch checked out, start here. Run this from the reposi
 
 ```powershell
 git lfs install
-git lfs pull --include="checkpoints/classification/convnext_tiny/tuning/best_convnext_tiny.pt,checkpoints/m2_semantic_unet_resnet34_best.pth,checkpoints/instance/option_b_trial_1.pt" --exclude=""
+git lfs pull --include="checkpoints/classification/convnext_tiny/Trial_5/convnext_tiny_trial5_best.pth,checkpoints/m2_semantic_unet_resnet34_best.pth,checkpoints/instance/option_b_trial_1.pt" --exclude=""
 git lfs ls-files
 ```
 
@@ -143,7 +143,7 @@ git lfs ls-files
 
 | Output | Required file relative to the repository root |
 | --- | --- |
-| Breed ranking | `checkpoints/classification/convnext_tiny/tuning/best_convnext_tiny.pt` |
+| Breed ranking | `checkpoints/classification/convnext_tiny/Trial_5/convnext_tiny_trial5_best.pth` |
 | Semantic trimap | `checkpoints/m2_semantic_unet_resnet34_best.pth` |
 | Instance mask and box | `checkpoints/instance/option_b_trial_1.pt` |
 
@@ -216,7 +216,7 @@ sequenceDiagram
 
 **Reading the output**
 
-- **ConvNeXt-Tiny** ranks five of 37 breeds. It always chooses among those breeds, even for a photo without a pet. Live inference uses head-search trial 9 (92.34% TEST accuracy). The comparison also shows the separate stage-four trial 5 (94.06% TEST accuracy).
+- **ConvNeXt-Tiny** ranks five of 37 breeds. It always chooses among those breeds, even for a photo without a pet. Live inference uses Trial 5 (94.06% TEST accuracy). The separate head search selected Trial 9 (92.34%).
 - **U-Net** highlights pet pixels in teal and the trimap border in orange. The percentages show how much of the image each covers.
 - **Mask R-CNN** shows the detected pet, bounding box, mask coverage and detection score. Coverage describes area. Detection confidence does not measure mask overlap with ground truth.
 - The per-model CPU time includes preprocessing and inference. Try switching from the Bengal sample to the Samoyed and compare how both segmentation models handle the fur boundary.
@@ -441,7 +441,7 @@ All three classifiers use 224 × 224 inputs and the same augmentation, loss, opt
 | ResNet-50 | initial trial 3 | 94.77 % | 91.69 % | 91.63 % | 3,364 | 23.6 M |
 | Swin-Tiny | random-search trial 12 | 95.71 % | 93.98 % | 93.93 % | 3,448 | 27.9 M |
 | **ConvNeXt-Tiny** | **initial trial 5** | **96.38 %** | **94.06 %** | **94.00 %** | **3,451** | 27.8 M |
-| ConvNeXt-Tiny (head search, Live Lab) | random-search trial 9 | 96.37 % | 92.34 % | 92.32 % | 3,388 | 27.8 M |
+| ConvNeXt-Tiny (head search) | random-search trial 9 | 96.37 % | 92.34 % | 92.32 % | 3,388 | 27.8 M |
 
 Source: [`table_2_1_classifiers.csv`](results/milestone2/classification/comparison/table_2_1_classifiers.csv) and [`evaluated_models.csv`](results/milestone2/classification/convnext_tiny/tuning/evaluated_models.csv). Regenerate the table, notes and figures with `python scripts/milestone2/compare_classifiers.py` ([comparison notes](results/milestone2/classification/comparison/README.md)).
 
@@ -453,8 +453,8 @@ Source: [`table_2_1_classifiers.csv`](results/milestone2/classification/comparis
 
 > [!CAUTION]
 > Two ConvNeXt-Tiny runs appear in this project. Keep them separate.
-> - **Original trial 5** fine-tuned stage 4 of the backbone: 94.06 % TEST accuracy. This is the comparison winner.
-> - **Head-search trial 9** froze the whole backbone (the original notebook's trial 4 setting) and searched 12 head settings: 96.33 % VAL, 92.34 % TEST. This is the checkpoint Live Lab loads.
+> - **Original trial 5** fine-tuned stage 4 of the backbone: 94.06 % TEST accuracy. Live Lab loads this checkpoint.
+> - **Head-search trial 9** froze the whole backbone (the original notebook's trial 4 setting) and searched 12 head settings: 96.33 % VAL, 92.34 % TEST.
 
 **Table 2.4 · ConvNeXt-Tiny random search.** Five hyperparameters (learning rate, weight decay, batch size, dropout, label smoothing) over 12 trials, selected by VAL macro-F1. Only the selected trial was evaluated on TEST.
 

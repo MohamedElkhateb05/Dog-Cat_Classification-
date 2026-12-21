@@ -388,7 +388,7 @@ def predict_all():
             outputs.append(result(image,name))
         breed,semantic_mask,instance_mask=outputs
         panel=div(card("Breed · ConvNeXt-Tiny",breed,
-                    html.P("Head-search trial 9 · 92.34% TEST accuracy")),
+                    html.P("Stage 4 fine-tuning, trial 5 · 94.06% TEST accuracy")),
                div(card("Semantic · U-Net",semantic_mask),
                    card("Instance · Mask R-CNN",instance_mask),cl="two"),cl="outputs")
         yield json.dumps({"panel":panel,"errors":sum(isinstance(item,str) for item in outputs)},
